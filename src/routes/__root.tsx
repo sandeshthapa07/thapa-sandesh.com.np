@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 import { PostHogErrorBoundary, PostHogProvider } from "@posthog/react"
+import { ChatWidget } from "@/components/chat-widget"
 import { NotFound } from "@/components/not-found"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -69,6 +70,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <main id="main">{children}</main>
         <SiteFooter />
       </div>
+      <ChatWidget />
       <TanStackDevtools
         config={{
           position: "bottom-right",
