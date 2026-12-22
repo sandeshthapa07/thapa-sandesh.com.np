@@ -117,7 +117,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <PostHogErrorBoundary
               fallback={
                 <main className="mx-auto max-w-[1160px] px-3 py-16 sm:px-4">
-                  <h1 className="text-2xl font-semibold">
+                  <h1 className="text-base font-semibold">
                     Something went wrong
                   </h1>
                   <p className="mt-3">

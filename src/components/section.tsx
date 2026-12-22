@@ -22,16 +22,11 @@ export function SectionTitle({
 }) {
   return (
     <div className={cn("px-5 pt-12 pb-8 text-center", className)}>
-      <p className="mb-3 font-mono text-[11px] tracking-[0.16em] text-yellow-text uppercase">
-        {kicker}
-      </p>
-      <Heading
-        id={id}
-        className="mb-2 text-xl font-semibold tracking-tight text-balance sm:text-2xl"
-      >
+      <p className="mb-2 text-xs font-medium text-yellow-text">{kicker}</p>
+      <Heading id={id} className="mb-1 text-base font-semibold text-balance">
         {title}
       </Heading>
-      {subtitle && <p className="text-sm text-fg-3">{subtitle}</p>}
+      {subtitle && <p className="text-fg-3">{subtitle}</p>}
     </div>
   )
 }
