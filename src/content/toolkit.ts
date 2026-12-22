@@ -50,7 +50,7 @@ export const toolkit: Tool[] = [
   },
   {
     name: "Figma",
-    note: "Design handoff and prototyping",
+    note: "Design handoff, and the Figma MCP for design to code",
     icon: PenTool,
     tone: "pink",
   },

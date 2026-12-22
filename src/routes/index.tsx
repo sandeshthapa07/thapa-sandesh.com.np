@@ -1,4 +1,5 @@
 import {
+  Fragment,
   Suspense,
   lazy,
   useEffect,
@@ -10,8 +11,11 @@ import { createPortal } from "react-dom"
 import { usePostHog } from "@posthog/react"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react"
+import { CaseStudyCard } from "@/components/case-study-card"
 import { PostList } from "@/components/post-list"
 import { Band, SectionTitle } from "@/components/section"
+import { caseStudies } from "@/content/case-studies"
+import { education, jobs } from "@/content/experience"
 import { projects, sideProjects } from "@/content/projects"
 import type { Project, SideProject } from "@/content/projects"
 import { site } from "@/content/site"
@@ -37,19 +41,36 @@ function Home() {
     <>
       <Hero />
 
-      <section aria-labelledby="projects-title">
+      <section aria-labelledby="work-title">
         <SectionTitle
-          id="projects-title"
-          kicker="Projects"
-          title="Things I've built"
-          subtitle="SaaS products and online stores I've shipped"
+          id="work-title"
+          kicker="Selected work"
+          title="Case studies"
+          subtitle="Billing software, an AI assistant and an art marketplace, from the frontend out"
         />
         <ul className="reveal grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          {caseStudies.map((study, index) => (
+            <CaseStudyCard
+              key={study.slug}
+              study={study}
+              featured={index === 0}
+            />
+          ))}
           {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
         </ul>
+        <div className="py-6 text-center">
+          <Link
+            to="/work"
+            className="inline-flex items-center gap-1.5 text-sm text-fg-3 transition-colors hover:text-foreground"
+          >
+            All case studies <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
       </section>
+
+      <Experience />
 
       <section aria-labelledby="side-projects-title">
         <SectionTitle
@@ -134,10 +155,34 @@ function Hero() {
       <div>
         <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
           Hi, I&apos;m Sandesh.
+          {/* The headline: the role, then what I build and with what, on one
+              line from sm up and one line each on phones. */}
+          <span className="mt-4 block text-base font-normal tracking-normal text-fg-3 sm:text-[17px]">
+            <span className="block font-medium text-foreground">
+              {site.headline[0]}
+            </span>
+            <span className="mt-1 block">
+              {site.headline.slice(1).map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && (
+                    <span
+                      aria-hidden
+                      className="mx-2 hidden text-line-strong sm:inline"
+                    >
+                      |
+                    </span>
+                  )}
+                  <span className="block sm:inline sm:whitespace-nowrap">
+                    {part}
+                  </span>
+                </Fragment>
+              ))}
+            </span>
+          </span>
         </h1>
         <div className="mt-6 max-w-[520px] space-y-4 text-[17px] leading-relaxed text-fg-2">
           <p>
-            I&apos;m a frontend developer at{" "}
+            I&apos;m a senior frontend engineer at{" "}
             <a
               href={site.companyUrl}
               target="_blank"
@@ -145,13 +190,47 @@ function Hero() {
               className={inlineLink}
             >
               {site.company}
-            </a>
-            , living and working in Nepal.
+            </a>{" "}
+            in Kathmandu. For {site.years} years I&apos;ve built React, Next.js
+            and TypeScript apps: a{" "}
+            <Link
+              to="/work/$slug"
+              params={{ slug: "kuver-books" }}
+              className={inlineLink}
+            >
+              billing and inventory app
+            </Link>{" "}
+            I led from architecture to launch, an{" "}
+            <Link
+              to="/work/$slug"
+              params={{ slug: "kuver-assistant" }}
+              className={inlineLink}
+            >
+              AI assistant that asks before it acts
+            </Link>
+            , and an{" "}
+            <Link
+              to="/work/$slug"
+              params={{ slug: "annapurna-art" }}
+              className={inlineLink}
+            >
+              online art marketplace
+            </Link>
+            .
           </p>
           <p>
-            I care a lot about craft and accessibility: the spacing, the focus
-            states, the motion that stays out of the way. Mostly I like
-            interfaces that feel fast and effortless. Now and then I{" "}
+            I care a lot about craft and accessibility: keyboard-friendly forms,
+            the focus states, the motion that stays out of the way. I mentor
+            junior developers, publish{" "}
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className={inlineLink}
+            >
+              open-source packages
+            </a>{" "}
+            for apps built in Nepal, and now and then{" "}
             <Link to="/writing" className={inlineLink}>
               write about what I learn
             </Link>
@@ -349,6 +428,87 @@ function useNepalTime() {
     subscribeToClock,
     () => nepalTime.format(new Date()).toLowerCase(),
     () => null
+  )
+}
+
+// Work history as a timeline: role, company and dates, what I did, and
+// links to the case studies from that job.
+function Experience() {
+  return (
+    <section aria-labelledby="experience-title">
+      <SectionTitle
+        id="experience-title"
+        kicker="Experience"
+        title={`${site.years} years of frontend work`}
+        subtitle="Where I've worked, and what I built there"
+      />
+      <div className="reveal mx-auto max-w-[760px] rounded-[18px] bg-panel px-5 py-2 sm:px-8">
+        <ol>
+          {jobs.map((job) => (
+            <li
+              key={job.company}
+              className="grid grid-cols-1 gap-1 border-b border-line py-6 last:border-b-0 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6"
+            >
+              <p className="font-mono text-xs text-fg-3 tabular-nums sm:pt-0.5">
+                {job.period}
+              </p>
+              <div>
+                <h3 className="text-[15px] font-medium">
+                  {job.role}
+                  <span className="text-fg-3">
+                    {" · "}
+                    {job.href ? (
+                      <a
+                        href={job.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="transition-colors hover:text-foreground"
+                      >
+                        {job.company}
+                      </a>
+                    ) : (
+                      job.company
+                    )}
+                  </span>
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fg-2">
+                  {job.summary}
+                </p>
+                {job.work && (
+                  <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+                    {job.work.map((slug) => {
+                      const study = caseStudies.find((s) => s.slug === slug)
+                      if (!study) return null
+                      return (
+                        <li key={slug}>
+                          <Link
+                            to="/work/$slug"
+                            params={{ slug }}
+                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-yellow-deep"
+                          >
+                            {study.title}
+                            <ArrowRight className="size-3" />
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+          <li className="grid grid-cols-1 gap-1 py-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
+            <p className="font-mono text-xs text-fg-3 tabular-nums sm:pt-0.5">
+              {education.year}
+            </p>
+            <div>
+              <h3 className="text-[15px] font-medium">{education.degree}</h3>
+              <p className="mt-1.5 text-sm text-fg-2">{education.school}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
   )
 }
 

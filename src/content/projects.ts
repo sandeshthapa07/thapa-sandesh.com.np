@@ -8,32 +8,17 @@ export type Project = {
   tags: string[]
 }
 
+// Client work without a case study (yet). Kuver Books and Annapurna Art
+// have full case studies in case-studies.ts.
 export const projects: Project[] = [
-  {
-    title: "Kuver Books",
-    description:
-      "Billing, POS and inventory for businesses in Nepal, with IRD-ready VAT invoicing and stock synced across branches.",
-    href: "https://kuverbooks.com/",
-    logo: "/projects/kuver-books.svg",
-    badge: "SaaS",
-    tags: ["Billing", "POS", "Inventory"],
-  },
   {
     title: "Mercury360",
     description:
-      "Mercury Recruit, an applicant tracking system with AI résumé parsing, candidate ranking and custom hiring pipelines.",
+      "Mercury Recruit, an applicant tracking system. I integrated the W Query chat widget, so hiring teams can talk without leaving the ATS.",
     href: "https://mercury360.com/",
     logo: "/projects/mercury360.svg",
     badge: "SaaS",
-    tags: ["Recruiting", "ATS", "AI"],
-  },
-  {
-    title: "Annapurna Art",
-    description:
-      "Marketplace for buying and selling original artwork, with artist profiles, curated collections and online exhibitions.",
-    href: "https://annapurnaart.com/",
-    logo: "/projects/annapurna-art.png",
-    tags: ["Marketplace", "E-commerce"],
+    tags: ["Recruiting", "ATS", "Chat"],
   },
   {
     title: "Eureka Traders",
