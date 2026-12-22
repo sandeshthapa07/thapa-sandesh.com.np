@@ -29,6 +29,12 @@ export function SiteHeader() {
           className="hidden items-center gap-1 text-sm sm:flex"
         >
           <Link
+            to="/work"
+            className="rounded-full px-3 py-1.5 text-fg-2 transition-colors hover:text-foreground data-[status=active]:text-foreground"
+          >
+            Work
+          </Link>
+          <Link
             to="/writing"
             className="rounded-full px-3 py-1.5 text-fg-2 transition-colors hover:text-foreground data-[status=active]:text-foreground"
           >
@@ -113,6 +119,13 @@ function MobileMenu() {
                     className={menuLink}
                   >
                     Home
+                  </Link>
+                </Dialog.Close>
+              </li>
+              <li>
+                <Dialog.Close asChild>
+                  <Link to="/work" className={menuLink}>
+                    Work
                   </Link>
                 </Dialog.Close>
               </li>

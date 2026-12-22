@@ -22,7 +22,11 @@ URLs, and serves `404.html` for unknown paths.
 ## Editing content
 
 - `src/content/site.ts`: name, role, contact links
-- `src/content/projects.ts`: project cards
+- `src/content/case-studies.ts`: case studies at `/work/<slug>`, with
+  screenshots in `public/work/<slug>/` (desktop 1360×850, phone 780×1688, WebP)
+- `src/content/experience.ts`: work history, education and skills (also used
+  in the Person structured data and `llms.txt`)
+- `src/content/projects.ts`: other client work and side project cards
 - `src/content/toolkit.ts`: the toolkit grid
 - `src/content/posts/*.md`: posts. Frontmatter values are JSON
   (`title: "..."`, `tags: ["a", "b"]`). Code fences accept a title:

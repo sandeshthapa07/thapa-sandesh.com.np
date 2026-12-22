@@ -11,6 +11,9 @@ export function SiteFooter() {
         © {new Date().getFullYear()} {site.name} · Based in {site.location}
       </p>
       <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <Link to="/work" className="transition-colors hover:text-foreground">
+          Work
+        </Link>
         <Link to="/writing" className="transition-colors hover:text-foreground">
           Writing
         </Link>
