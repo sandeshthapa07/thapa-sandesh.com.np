@@ -59,7 +59,7 @@ function Post() {
           <ArrowLeft className="size-3.5" /> Writing
         </Link>
         <header className="mt-10 border-b border-line pb-10">
-          <p className="font-mono text-xs text-fg-3 tabular-nums">
+          <p className="text-meta text-fg-3 tabular-nums">
             <time dateTime={post.date}>{formatDate(post.date, "long")}</time>
             {post.updated && (
               <>
@@ -72,10 +72,10 @@ function Post() {
             {" · "}
             {post.readingMinutes} min read
           </p>
-          <h1 className="mt-4 text-3xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-[40px]">
+          <h1 className="mt-3 text-base font-semibold text-balance">
             {post.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-pretty text-fg-2">
+          <p className="mt-2 text-base leading-relaxed text-pretty text-fg-2">
             {post.description}
           </p>
           <div className="mt-6 flex items-center gap-3">
@@ -86,7 +86,7 @@ function Post() {
               height={36}
               className="size-9 rounded-full object-cover"
             />
-            <p className="text-sm leading-snug">
+            <p>
               <Link
                 to="/"
                 rel="author"
@@ -94,7 +94,7 @@ function Post() {
               >
                 {site.name}
               </Link>
-              <span className="block text-xs text-fg-3">
+              <span className="block text-meta text-fg-3">
                 {site.role} at {site.company}
               </span>
             </p>
@@ -103,7 +103,7 @@ function Post() {
             {post.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-panel px-2.5 py-0.5 font-mono text-[11px] text-fg-3"
+                className="rounded-full bg-panel px-2.5 py-0.5 text-xs text-fg-3"
               >
                 {tag}
               </li>

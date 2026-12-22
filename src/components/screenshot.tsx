@@ -32,7 +32,7 @@ export function BrowserFrame({
           <span className="size-2.5 rounded-full bg-[#febc2e]" />
           <span className="size-2.5 rounded-full bg-[#28c840]" />
         </span>
-        <span className="mx-auto max-w-[60%] truncate rounded-md bg-background/70 px-3 py-0.5 font-mono text-[10px] text-fg-3">
+        <span className="mx-auto max-w-[60%] truncate rounded-md bg-background/70 px-3 py-0.5 text-xs text-fg-3">
           {domain}
         </span>
         <span className="w-[42px]" />
@@ -95,7 +95,7 @@ export function ShotFigure({
       ) : (
         <BrowserFrame shot={shot} domain={domain} />
       )}
-      <figcaption className="mt-3.5 max-w-[560px] text-center text-[13px] leading-relaxed text-fg-3">
+      <figcaption className="mt-3.5 max-w-[560px] text-center text-xs text-fg-3">
         {shot.caption}
       </figcaption>
     </figure>

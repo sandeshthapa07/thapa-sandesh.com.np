@@ -55,7 +55,7 @@ export function FigmaMcpFlow({ className }: { className?: string }) {
             <div
               className={`${stage.tone} flex-1 rounded-xl bg-background px-4 py-3.5 ring-1 ring-line lg:self-stretch`}
             >
-              <p className="font-mono text-[10px] tracking-[0.12em] text-(--tone-text) uppercase">
+              <p className="text-xs font-medium text-(--tone-text)">
                 {stage.label}
               </p>
               <p className="mt-1 text-sm font-medium">{stage.title}</p>
@@ -64,8 +64,8 @@ export function FigmaMcpFlow({ className }: { className?: string }) {
                   <li
                     key={item}
                     className={cn(
-                      "text-xs leading-snug text-fg-3",
-                      stage.mono && "font-mono text-[11px] text-fg-2"
+                      "text-xs text-fg-3",
+                      stage.mono && "font-mono text-fg-2"
                     )}
                   >
                     {item}
@@ -76,7 +76,7 @@ export function FigmaMcpFlow({ className }: { className?: string }) {
           </Fragment>
         ))}
       </div>
-      <figcaption className="mt-3.5 text-center text-[13px] text-fg-3">
+      <figcaption className="mt-3.5 text-center text-xs text-fg-3">
         Design to code in Kuver Books: the agent reads the design through the
         Figma MCP server, then writes it with the project&apos;s own tokens and
         components.

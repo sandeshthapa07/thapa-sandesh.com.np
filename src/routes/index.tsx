@@ -153,14 +153,12 @@ function Hero() {
     <section className="relative mx-auto grid max-w-[880px] grid-cols-1 gap-10 px-6 pt-8 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
       <HeroCharm />
       <div>
-        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+        <h1 className="text-base font-medium">
           Hi, I&apos;m Sandesh.
           {/* The headline: the role, then what I build and with what, on one
               line from sm up and one line each on phones. */}
-          <span className="mt-4 block text-base font-normal tracking-normal text-fg-3 sm:text-[17px]">
-            <span className="block font-medium text-foreground">
-              {site.headline[0]}
-            </span>
+          <span className="mt-1 block font-normal text-fg-3">
+            <span className="block font-medium">{site.headline[0]}</span>
             <span className="mt-1 block">
               {site.headline.slice(1).map((part, index) => (
                 <Fragment key={part}>
@@ -180,7 +178,7 @@ function Hero() {
             </span>
           </span>
         </h1>
-        <div className="mt-6 max-w-[520px] space-y-4 text-[17px] leading-relaxed text-fg-2">
+        <div className="mt-6 max-w-[520px] space-y-[1.625em] leading-relaxed text-fg-2">
           <p>
             I&apos;m a senior frontend engineer at{" "}
             <a
@@ -237,7 +235,7 @@ function Hero() {
             .
           </p>
         </div>
-        <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <li>
             <a
               href={`mailto:${site.email}`}
@@ -277,7 +275,7 @@ function Hero() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 flex items-center gap-1.5 text-xs text-fg-3">
+        <p className="mt-8 flex items-center gap-1.5 text-meta text-fg-3">
           <MapPin className="size-3.5" />
           {site.location}
           {time && (
@@ -403,7 +401,7 @@ function Polaroid() {
         fetchPriority="high"
         className="size-40 object-cover sm:size-[230px]"
       />
-      <figcaption className="absolute inset-x-0 bottom-2.5 text-center font-mono text-[11px] text-[#63636b] sm:bottom-3 sm:text-xs">
+      <figcaption className="absolute inset-x-0 bottom-2.5 text-center text-xs text-[#63636b] sm:bottom-3">
         that&apos;s me
       </figcaption>
     </figure>
@@ -449,11 +447,11 @@ function Experience() {
               key={job.company}
               className="grid grid-cols-1 gap-1 border-b border-line py-6 last:border-b-0 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6"
             >
-              <p className="font-mono text-xs text-fg-3 tabular-nums sm:pt-0.5">
+              <p className="text-meta text-fg-3 tabular-nums sm:pt-0.5">
                 {job.period}
               </p>
               <div>
-                <h3 className="text-[15px] font-medium">
+                <h3 className="text-base font-medium">
                   {job.role}
                   <span className="text-fg-3">
                     {" · "}
@@ -471,9 +469,7 @@ function Experience() {
                     )}
                   </span>
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-fg-2">
-                  {job.summary}
-                </p>
+                <p className="mt-1 leading-relaxed text-fg-2">{job.summary}</p>
                 {job.work && (
                   <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
                     {job.work.map((slug) => {
@@ -484,7 +480,7 @@ function Experience() {
                           <Link
                             to="/work/$slug"
                             params={{ slug }}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-yellow-deep"
+                            className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-yellow-deep"
                           >
                             {study.title}
                             <ArrowRight className="size-3" />
@@ -498,12 +494,12 @@ function Experience() {
             </li>
           ))}
           <li className="grid grid-cols-1 gap-1 py-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-6">
-            <p className="font-mono text-xs text-fg-3 tabular-nums sm:pt-0.5">
+            <p className="text-meta text-fg-3 tabular-nums sm:pt-0.5">
               {education.year}
             </p>
             <div>
-              <h3 className="text-[15px] font-medium">{education.degree}</h3>
-              <p className="mt-1.5 text-sm text-fg-2">{education.school}</p>
+              <h3 className="text-base font-medium">{education.degree}</h3>
+              <p className="mt-1 text-fg-2">{education.school}</p>
             </div>
           </li>
         </ol>
@@ -530,12 +526,12 @@ function ProjectCard({ project }: { project: Project }) {
             className="size-full object-contain"
           />
         </span>
-        <span className="flex items-center gap-1 font-mono text-xs text-fg-3">
+        <span className="flex items-center gap-1 text-meta text-fg-3">
           {domain}
           <ArrowUpRight className="size-3.5" />
         </span>
       </div>
-      <h3 className="mt-5 flex items-center gap-2 text-[15px] font-medium">
+      <h3 className="mt-5 flex items-center gap-2 text-base font-medium">
         <a
           href={project.href}
           target="_blank"
@@ -556,19 +552,19 @@ function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </a>
         {project.badge && (
-          <span className="rounded-full border border-yellow-text/40 px-2 py-px font-mono text-[10px] tracking-[0.08em] text-yellow-text uppercase">
+          <span className="rounded-full border border-yellow-text/40 px-2 py-px text-xs font-medium text-yellow-text">
             {project.badge}
           </span>
         )}
       </h3>
-      <p className="mt-1.5 max-w-[460px] text-sm leading-relaxed text-fg-3">
+      <p className="mt-1 max-w-[460px] leading-relaxed text-fg-3">
         {project.description}
       </p>
       <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
         {project.tags.map((tag) => (
           <li
             key={tag}
-            className="rounded-full bg-panel-2 px-2.5 py-0.5 font-mono text-[11px] text-fg-2"
+            className="rounded-full bg-panel-2 px-2.5 py-0.5 text-xs text-fg-2"
           >
             {tag}
           </li>
@@ -580,7 +576,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 // Secondary links on a side-project card sit above the card-wide link.
 const cardLink =
-  "relative z-10 inline-flex items-center gap-1 rounded-sm text-xs transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+  "relative z-10 inline-flex items-center gap-1 rounded-sm text-sm transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
 
 // A screenshot, what it is and why I made it. The first card (the side
 // project) spans both columns on wider screens, with its text beside the
@@ -627,15 +623,15 @@ function SideProjectCard({
       </div>
       <div className="flex flex-1 flex-col px-4 pt-5 pb-4 sm:px-5 sm:pb-5">
         <div className="flex items-center justify-between gap-4">
-          <span className="rounded-full border border-yellow-text/40 px-2 py-px font-mono text-[10px] tracking-[0.08em] text-yellow-text uppercase">
+          <span className="rounded-full border border-yellow-text/40 px-2 py-px text-xs font-medium text-yellow-text">
             {project.kind}
           </span>
-          <span className="flex items-center gap-1 font-mono text-xs text-fg-3">
+          <span className="flex items-center gap-1 text-meta text-fg-3">
             {domain}
             <ArrowUpRight className="size-3.5" />
           </span>
         </div>
-        <h3 className="mt-4 text-[15px] font-medium wrap-break-word">
+        <h3 className="mt-4 text-base font-medium wrap-break-word">
           <a
             href={project.href}
             target="_blank"
@@ -646,10 +642,8 @@ function SideProjectCard({
             {project.title}
           </a>
         </h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-fg-2">
-          {project.summary}
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-fg-3">
+        <p className="mt-1 leading-relaxed text-fg-2">{project.summary}</p>
+        <p className="mt-3 leading-relaxed text-fg-3">
           <strong className="font-medium text-foreground">
             Why I made it.
           </strong>{" "}
@@ -660,7 +654,7 @@ function SideProjectCard({
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-panel-2 px-2.5 py-0.5 font-mono text-[11px] text-fg-2"
+                className="rounded-full bg-panel-2 px-2.5 py-0.5 text-xs text-fg-2"
               >
                 {tag}
               </li>

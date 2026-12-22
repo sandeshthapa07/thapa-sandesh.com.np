@@ -9,7 +9,7 @@ import { centerOf, syncThemeAcrossTabs, toggleTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 const brand =
-  "flex items-center gap-2.5 rounded-lg text-sm font-medium whitespace-nowrap outline-offset-4"
+  "flex items-center gap-2.5 rounded-lg text-base font-medium whitespace-nowrap outline-offset-4"
 
 const iconButton =
   "grid size-10 place-items-center rounded-full text-fg-2 transition-colors hover:bg-panel hover:text-foreground sm:size-9"
@@ -76,7 +76,7 @@ function ThemeToggle() {
 }
 
 const menuLink =
-  "block py-2.5 text-[28px] font-semibold tracking-tight text-fg-3 transition-colors hover:text-foreground data-[status=active]:text-foreground"
+  "block py-2.5 text-base font-medium text-fg-3 transition-colors hover:text-foreground data-[status=active]:text-foreground"
 
 /** Below `sm` the nav folds into a sheet that drops in from the top. */
 function MobileMenu() {

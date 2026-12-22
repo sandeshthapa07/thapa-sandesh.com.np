@@ -40,12 +40,12 @@ export function CaseStudyCard({
       </div>
       <div className="flex flex-1 flex-col px-4 pt-5 pb-4 sm:px-5 sm:pb-5">
         <div className="flex items-center justify-between gap-4">
-          <span className="rounded-full border border-yellow-text/40 px-2 py-px font-mono text-[10px] tracking-[0.08em] text-yellow-text uppercase">
+          <span className="rounded-full border border-yellow-text/40 px-2 py-px text-xs font-medium text-yellow-text">
             Case study
           </span>
-          <span className="font-mono text-xs text-fg-3">{domain}</span>
+          <span className="text-meta text-fg-3">{domain}</span>
         </div>
-        <Heading className="mt-4 text-[15px] font-medium">
+        <Heading className="mt-4 text-base font-medium">
           <Link
             to="/work/$slug"
             params={{ slug: study.slug }}
@@ -54,10 +54,8 @@ export function CaseStudyCard({
             {study.title}
           </Link>
         </Heading>
-        <p className="mt-1.5 text-sm leading-relaxed text-fg-2">
-          {study.summary}
-        </p>
-        <ul className="mt-4 space-y-1.5 text-sm text-fg-3">
+        <p className="mt-1 leading-relaxed text-fg-2">{study.summary}</p>
+        <ul className="mt-4 space-y-1.5 text-fg-3">
           {study.highlights.slice(0, featured ? 4 : 3).map((highlight) => (
             <li key={highlight} className="flex gap-2">
               <span
@@ -73,13 +71,13 @@ export function CaseStudyCard({
             {study.stack.slice(0, 3).map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-panel-2 px-2.5 py-0.5 font-mono text-[11px] text-fg-2"
+                className="rounded-full bg-panel-2 px-2.5 py-0.5 text-xs text-fg-2"
               >
                 {tag}
               </li>
             ))}
           </ul>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground">
             Read case study
             <ArrowRight className="size-3.5 transition-transform group-has-[a:hover]:translate-x-0.5" />
           </span>

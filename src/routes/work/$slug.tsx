@@ -53,13 +53,13 @@ function CaseStudyPage() {
           <ArrowLeft className="size-3.5" /> All case studies
         </Link>
         <header className="mt-10">
-          <p className="font-mono text-[11px] tracking-[0.16em] text-yellow-text uppercase">
+          <p className="text-xs font-medium text-yellow-text">
             Case study · {study.client}
           </p>
-          <h1 className="mt-4 text-3xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-[40px]">
+          <h1 className="mt-4 text-base font-semibold text-balance">
             {study.title}
           </h1>
-          <p className="mt-4 text-[17px] leading-relaxed text-pretty text-fg-2">
+          <p className="mt-2 leading-relaxed text-pretty text-fg-2">
             {study.summary}
           </p>
           <VisitLink study={study} domain={siteDomain} />
@@ -69,7 +69,7 @@ function CaseStudyPage() {
       <div className="mx-auto mt-10 max-w-[1000px] px-1 sm:mt-12 sm:px-4">
         <figure>
           <BrowserFrame shot={study.cover} domain={domain} priority />
-          <figcaption className="mt-3.5 text-center text-[13px] text-fg-3">
+          <figcaption className="mt-3.5 text-center text-xs text-fg-3">
             {study.cover.caption}
           </figcaption>
         </figure>
@@ -165,7 +165,7 @@ function Facts({ study }: { study: CaseStudy }) {
           {study.stack.map((tag) => (
             <li
               key={tag}
-              className="rounded-full bg-panel-2 px-2.5 py-0.5 font-mono text-[11px] text-fg-2"
+              className="rounded-full bg-panel-2 px-2.5 py-0.5 text-xs text-fg-2"
             >
               {tag}
             </li>
@@ -187,10 +187,8 @@ function Fact({
 }) {
   return (
     <div className={`bg-panel px-5 py-4 ${wide ? "sm:col-span-2" : ""}`}>
-      <dt className="font-mono text-[11px] tracking-[0.08em] text-fg-3 uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1.5 text-sm text-foreground">{children}</dd>
+      <dt className="text-xs font-medium text-fg-3">{label}</dt>
+      <dd className="mt-1 text-base text-foreground">{children}</dd>
     </div>
   )
 }
@@ -211,16 +209,13 @@ function Contents({ study }: { study: CaseStudy }) {
       aria-labelledby="contents-title"
       className="mt-6 rounded-[18px] border border-line px-5 py-4 sm:px-6"
     >
-      <h2
-        id="contents-title"
-        className="font-mono text-[11px] tracking-[0.08em] text-fg-3 uppercase"
-      >
+      <h2 id="contents-title" className="text-xs font-medium text-fg-3">
         On this page
       </h2>
-      <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+      <ol className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
         {entries.map((entry, index) => (
           <li key={entry.id} className="flex gap-2.5">
-            <span className="w-4 shrink-0 font-mono text-xs text-fg-3 tabular-nums">
+            <span className="w-4 shrink-0 text-meta text-fg-3 tabular-nums">
               {index + 1}
             </span>
             <a
@@ -272,14 +267,12 @@ function Section({
               key={step.title}
               className="flex gap-4 rounded-[18px] bg-panel px-5 py-4 sm:px-6"
             >
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-yellow font-mono text-xs font-medium text-[#111]">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-yellow text-xs font-medium text-[#111]">
                 {index + 1}
               </span>
               <div>
-                <h3 className="text-[15px] font-medium">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-fg-2">
-                  {step.text}
-                </p>
+                <h3 className="text-base font-medium">{step.title}</h3>
+                <p className="mt-1 leading-relaxed text-fg-2">{step.text}</p>
               </div>
             </li>
           ))}
@@ -322,7 +315,7 @@ function AuthorNote() {
         loading="lazy"
         className="size-12 shrink-0 rounded-full object-cover"
       />
-      <div className="text-sm leading-relaxed text-fg-2">
+      <div className="leading-relaxed text-fg-2">
         <p>
           <Link
             to="/"
@@ -362,12 +355,10 @@ function NextStudy({ current }: { current: CaseStudy }) {
         className="group flex items-center justify-between gap-4 rounded-[18px] border border-line px-5 py-4 transition-colors hover:bg-panel sm:px-6"
       >
         <span>
-          <span className="block font-mono text-[11px] tracking-[0.08em] text-fg-3 uppercase">
+          <span className="block text-xs font-medium text-fg-3">
             Next case study
           </span>
-          <span className="mt-1 block text-[15px] font-medium">
-            {next.title}
-          </span>
+          <span className="mt-1 block text-base font-medium">{next.title}</span>
         </span>
         <ArrowRight className="size-4 text-fg-3 transition-transform group-hover:translate-x-0.5" />
       </Link>
