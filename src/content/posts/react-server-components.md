@@ -279,7 +279,9 @@ with no Server Components.
   can only include a Server Component that it receives as `children` or
   another prop. If it imports one directly, that file quietly becomes
   client code and ships to the browser. Most confusing errors in these
-  apps come from this boundary.
+  apps come from this boundary. I wrote up
+  [the common pitfalls, and "Unsupported Server Component type: undefined"](/writing/server-components-pitfalls)
+  separately.
 - **Caching gets harder.** Rendering on the server means deciding what to
   cache, for how long, and when to throw it away. Frameworks have already
   changed their caching defaults more than once.
